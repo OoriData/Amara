@@ -45,6 +45,7 @@ from functools import reduce
 from string import ascii_letters
 from email.utils import formatdate as _formatdate  # noqa: F401
 from uuid import UUID, uuid1, uuid4  # noqa: F401
+from gettext import gettext as _
 
 from .irihelper import I
 

@@ -13,6 +13,7 @@ import urllib  # noqa: E401, F401
 # import urllib.request  # noqa: F401
 # import email  # noqa: F401
 from email.utils import formatdate as _formatdate  # noqa: F401
+from gettext import gettext as _
 
 __all__ = ['iriref', 'iridict', 'codex']
 
@@ -56,7 +57,7 @@ class iriref(str):
     '''
     def __new__(cls, value):
         if not iri.matches_uri_ref_syntax(value):
-            raise ValueError(_(f'Invalid IRI reference: `{value}`'))  # noqa: F821
+            raise ValueError(_(f'Invalid IRI reference: `{value}`'))
         self = super(iriref, cls).__new__(cls, value)
         #self = unicode, cls).__new__(cls, value)
         # optionally do stuff to self here
