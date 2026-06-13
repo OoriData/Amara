@@ -3,7 +3,6 @@ incoming/
 scratch
 .vscode
 PRIVNOTES.md
-AICONTEXT.md
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
