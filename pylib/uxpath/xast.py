@@ -291,7 +291,7 @@ class binary_expression:
             for i in lhs:
                 for j in rhs:
                     i = i.xml_value if isinstance(i, node) else i
-                    j = i.xml_value if isinstance(j, node) else j
+                    j = j.xml_value if isinstance(j, node) else j
                     if i == j:
                         yield True
                         return
@@ -443,7 +443,8 @@ class step:
             while parent:
                 new_ctx = ctx.copy(item=parent)
                 yield from self.node_test.compute(new_ctx)
-            yield root_node.get(parent)
+                parent = parent.xml_parent
+            yield root_node.get(ctx.item)
         elif self.axis == 'descendant':
             to_process = list(ctx.item.xml_children)
             while to_process:

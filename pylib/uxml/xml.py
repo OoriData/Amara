@@ -50,7 +50,7 @@ class expat_callbacks(object):
 
 class ns_expat_callbacks(expat_callbacks):
     def __init__(self, handler, asyncio_based_handler=True, stream=False):
-        expat_callbacks.__init__(self, handler, asyncio_based_handler=asyncio_based_handler)
+        expat_callbacks.__init__(self, handler, prime_handler=asyncio_based_handler)
         #Namespace mappings encountered through the document, updated dynamically as the document is traversed
         self.prefixes = {}
         self.prefixes_rev = {}

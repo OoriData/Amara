@@ -212,7 +212,7 @@ class iridict(dict):
         return super(iridict, self).__delitem__(self._normalizekey(key))
 
     def has_key(self, key):
-        return super(iridict, self).has_key(self._normalizekey(key))
+        return super(iridict, self).__contains__(self._normalizekey(key))
 
     def __contains__(self, key):
         return super(iridict, self).__contains__(self._normalizekey(key))

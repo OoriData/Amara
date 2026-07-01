@@ -75,7 +75,7 @@ async def progress_indicator(delay, loop=None, out=sys.stdout, max_width=80):
         #Print a dot, with no newline afterward & force the output to appear immediately
         print('.', end='', file=out, flush=True)
         #Check if this is the last remaining task, and exit if so
-        num_active_tasks = [ task for task in asyncio.Task.all_tasks(loop)
+        num_active_tasks = [ task for task in asyncio.all_tasks(loop)
                                   if not task.done() ]
         if len(num_active_tasks) == 1:
             break

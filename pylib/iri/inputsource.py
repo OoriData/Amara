@@ -11,7 +11,7 @@ import zipfile
 import functools
 from enum import Enum
 from io import StringIO
-# from io import BytesIO  # noqa: F401
+from io import BytesIO
 
 from amara.iri import iri
 from urllib.request import urlopen
@@ -115,13 +115,13 @@ class inputsource(object):
             #uri = uri or uuid4().urn
         elif self.sourcetype == inputsourcetype.iri or (siri and iri.matches_uri_syntax(obj)):
             self.iri = siri or obj
-            self.stream = urlopen(iri)
+            self.stream = urlopen(self.iri)
         elif self.sourcetype == inputsourcetype.filename or (siri and iri.is_absolute(obj) and not os.path.isfile(obj)):
             #FIXME: convert path to URI
             self.iri = siri or iri.os_path_to_uri(obj)
             self.stream = open(obj, streamopenmode)
         elif self.sourcetype == inputsourcetype.string or isinstance(obj, str) or isinstance(obj, bytes):
-            self.stream = StringIO(obj)
+            self.stream = BytesIO(obj) if isinstance(obj, bytes) else StringIO(obj)
             #If obj is beyond a certain length, don't even try it as a URI
             #if len(obj) < MAX_URI_LENGTH_FOR_HEURISTIC:
             #    self.iri = iri.os_path_to_uri(obj)

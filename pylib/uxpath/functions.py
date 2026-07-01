@@ -189,10 +189,12 @@ def string_length(ctx, s=None):
     Yields one number
     '''
     if s is None:
-        s = ctx.node
-    elif callable(s):
-        s = next(s.compute(ctx), '')
-    yield len(s)
+        item = ctx.item
+    elif hasattr(s, 'compute'):
+        item = next(s.compute(ctx), '')
+    else:
+        item = s
+    yield len(next(to_string(item), ''))
 
 
 @microxpath_function('normalize-space')

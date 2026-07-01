@@ -20,9 +20,10 @@ TB = tree.treebuilder()
 parse = TB.parse
 
 
+# `isxml` byte-string heuristic: prefer the optional compiled accelerator, but
+# always fall back to the pure-Python implementation so the symbol is defined.
 try:
-    import amara.cmodules.cxmlstring
-    isxml = amara.cmodules.cxmlstring.isxml
+    from amara.cmodules.cxmlstring import isxml as isxml  # optional C accelerator (not built by default)
 except ImportError:
-    pass
+    from amara.uxml.xmlstring import isxml as isxml
 

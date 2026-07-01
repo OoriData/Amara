@@ -36,6 +36,7 @@ dev = [
   "pytest>=7.0",
   "pytest-mock",
   "pytest-asyncio",
+  "pytest-httpx",
   "coverage[toml]>=6.5",
 ]
 
@@ -97,7 +98,7 @@ cov = [
 ]
 
 [[tool.hatch.envs.all.matrix]]
-python = ["3.10", "3.11"]
+python = ["3.12", "3.13"]
 
 [tool.hatch.envs.lint]
 detached = true
@@ -107,7 +108,7 @@ dependencies = [
   "ruff>=0.0.243",
 ]
 [tool.hatch.envs.lint.scripts]
-typing = "mypy --install-types --non-interactive {args:pylib/amara test}"
+typing = "mypy --install-types --non-interactive {args:pylib test}"
 style = [
   "ruff {args:.}",
   "black --check --diff {args:.}",
@@ -122,13 +123,21 @@ all = [
   "typing",
 ]
 
+[tool.pytest.ini_options]
+testpaths = ["test"]
+addopts = '-m "not integration"'
+markers = [
+  'integration: touches unowned code or live services (DB, HTTP, browser); excluded from the default run',
+]
+asyncio_mode = "auto"
+
 [tool.black]
-target-version = ["py310"]
+target-version = ["py312"]
 line-length = 120
 skip-string-normalization = true
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py312"
 line-length = 120
 lint.select = ["E", "F"]
 lint.ignore = [

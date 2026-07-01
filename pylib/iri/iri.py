@@ -165,7 +165,7 @@ def iri_to_uri(iri, convertHost=False):
                     raise ValueError(_('Illegal surrogate pair in %r' % iri))  # noqa: F821
                 surrogate = None
             for octet in c.encode('utf-8'):
-                res += '%%%02X' % ord(octet)
+                res += '%%%02X' % octet
         else:
             res += c
         pos += 1
@@ -1342,7 +1342,7 @@ def os_path_to_uri(path, attemptAbsolute=True, osname=None):
         # 4Suite only supports posix and nt, so we're not going to worry about
         # improving upon urllib.pathname2url() for other OSes.
         if osname == os.name:
-            from urllib import pathname2url
+            from urllib.request import pathname2url
             if attemptAbsolute and not os.path.isabs(path):
                 path = os.path.join(os.getcwd(), path)
         else:
@@ -1528,7 +1528,7 @@ def uri_to_os_path(uri, attemptAbsolute=True, encoding='utf-8', osname=None):
         # 4Suite only supports posix and nt, so we're not going to worry about
         # improving upon urllib.pathname2url() for other OSes.
         if osname == os.name:
-            from urllib import url2pathname
+            from urllib.request import url2pathname
         else:
             try:
                 module = '%surl2path' % osname
