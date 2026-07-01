@@ -4,7 +4,7 @@ import inspect
 # import sys  # noqa: F401
 # import warnings  # noqa: F401
 # from amara import iri  # noqa: F401
-from amara.iri.inputsource import inputsource, factory
+from amara.iri.inputsource import inputsource, factory, inputsourcetype
 # from amara.iri import IriError  # noqa: F401
 def module_path(local_function):
    ''' returns the module path without the use of __file__.  Requires a function defined 
@@ -83,6 +83,39 @@ def test_filelist_is():
     inp = inpl[1]
     assert inp.iri is None
     assert inp.stream.read() == 'python\n'
+
+
+# --- opt-in source-kind detection (detect=True), gated off by default ---
+
+def test_detect_off_treats_existing_path_as_content():
+    # Default (detect=False): a string is literal content even if a file of that
+    # name exists — acceptability never depends on filesystem/content guessing.
+    fname = os.path.join(RESOURCEPATH, 'spam.txt')
+    inp = inputsource(fname)
+    assert inp.stream.read() == fname  # the path string itself, not the file's bytes
+
+
+def test_detect_opens_existing_file():
+    fname = os.path.join(RESOURCEPATH, 'spam.txt')
+    inp = inputsource(fname, detect=True)
+    assert inp.stream.read() == b'monty\n'  # opened (streamopenmode defaults to 'rb')
+    assert inp.iri is not None
+
+
+def test_detect_literal_content_when_not_file_or_uri():
+    inp = inputsource('<a/>', detect=True)
+    assert inp.stream.read() == '<a/>'
+    assert inp.iri is None
+
+
+def test_detect_sourcetype_classification():
+    # Pure classification (no network): URI vs existing file vs literal content
+    fname = os.path.join(RESOURCEPATH, 'spam.txt')
+    assert inputsource._detect_sourcetype('http://example.org/x') == inputsourcetype.iri
+    assert inputsource._detect_sourcetype('urn:isbn:1') == inputsourcetype.iri
+    assert inputsource._detect_sourcetype(fname) == inputsourcetype.filename
+    assert inputsource._detect_sourcetype('<a/>') == inputsourcetype.string
+    assert inputsource._detect_sourcetype('just some text') == inputsourcetype.string
 
 
 def test_zip_is():

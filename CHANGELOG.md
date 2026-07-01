@@ -3,8 +3,10 @@
 Notable changes to  Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!--
--->
 ## [Unreleased]
+-->
+
+## [4.1.0] - 20260701
 
 ### Added
 
@@ -12,6 +14,7 @@ Notable changes to  Format based on [Keep a Changelog](https://keepachangelog.co
 - `amara.uxml.isxml`: pure-Python XML byte-string detection heuristic (XML 1.0 Appendix F encoding autodetection), reviving the long-dead `cxmlstring` symbol. `from amara.uxml import isxml` now resolves; the compiled C accelerator remains an optional shadow when built
 - `amara.uxml.looks_like_xml(src)`: opt-in content classifier (accepts bytes, str, or an input source; samples and rewinds seekable streams) — the XML-aware layer built on `isxml`, kept separate from input-source acceptability
 - `amara.iri.inputsource` named factories `.data()`, `.filename()`, `.uri()`, `.stream()` (joining the existing `.text()`), so callers declare source kind explicitly instead of relying on heuristic guessing
+- `inputsource(..., detect=True)` (and `factory(..., detect=True)`): opt-in guessing of a string source's kind — existing file path → open, URI syntax → fetch, else literal content. Off by default; uses only I/O-layer signals (no content sniffing)
 
 ### Changed
 

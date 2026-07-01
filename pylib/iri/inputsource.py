@@ -25,16 +25,18 @@ class inputsourcetype(Enum):
     zipfilestream = 5
 
 
-def factory(obj, defaultsourcetype=inputsourcetype.unknown, encoding=None, streamopenmode='rb', zipcheck=False):
+def factory(obj, defaultsourcetype=inputsourcetype.unknown, encoding=None, streamopenmode='rb', zipcheck=False,
+            detect=False):
     '''
     Helper function to create an iterable of inputsources from compound sources such as a zip file
     Returns an iterable of input sources
 
     obj - object, possibly list or tuple of items to be converted into one or more inputsource
+    detect - passed through to inputsource: opt-in guessing of string source kind (see inputsource)
     '''
     if isinstance(obj, inputsource):
         return obj
-    _inputsource = functools.partial(inputsource, encoding=encoding, streamopenmode=streamopenmode)
+    _inputsource = functools.partial(inputsource, encoding=encoding, streamopenmode=streamopenmode, detect=detect)
     if isinstance(obj, tuple) or isinstance(obj, list):
         inputsources = [ _inputsource(o, sourcetype=defaultsourcetype) for o in obj ]
     #if isinstance(objs, str) or isinstance(objs, bytes) or isinstance(objs, bytearray):
@@ -64,12 +66,18 @@ class inputsource(object):
     Loosely based on Amara's old inputsource <https://github.com/zepheira/amara/blob/master/lib/lib/_inputsource.py>
     '''
     def __init__(self, obj, siri=None, encoding=None, streamopenmode='rb',
-                    sourcetype=inputsourcetype.unknown):
+                    sourcetype=inputsourcetype.unknown, detect=False):
         '''
         obj - byte string, proper string (only if you really know what you're doing),
             file-like object (stream), file path or URI.
         uri - optional override URI.  Base URI for the input source will be set to
             this value
+        detect - if True, and the source kind is not otherwise pinned down, guess
+            whether a string is a URI, an existing file path, or literal content.
+            Off by default: a bare string is treated as literal content. Prefer the
+            named factories (.text/.filename/.uri/...) when the kind is known. Note
+            this disambiguates the *kind* of source; it never asks whether the
+            content is XML (that is amara.uxml.looks_like_xml, a separate concern).
 
         >>> from amara.iri import inputsource
         >>> inp = inputsource('abc')
@@ -97,6 +105,12 @@ class inputsource(object):
         # b'<?xml version="1.0" encoding="UTF-8"?>\r\n<!-- edited with XML Spy v4.3 U (http://www.xmlspy.com) by M'
         # s
         # b'<?xml version="1.0" encoding="UTF-8"?>\r\n<collection xmlns="http://www.loc.gov/MARC21/slim">\r\n  <reco'
+
+        # Opt-in disambiguation: only when the caller hasn't pinned the kind and the
+        # source is a bare string (not already a stream). Uses iri/os signals only —
+        # never content sniffing — so this stays in the I/O layer.
+        if detect and sourcetype == inputsourcetype.unknown and isinstance(obj, str):
+            sourcetype = self._detect_sourcetype(obj)
 
         self.stream = None
         self.iri = siri
@@ -173,3 +187,18 @@ class inputsource(object):
         Set up an input source from an already-open file-like object (stream).
         '''
         return inputsource(obj, siri, encoding, sourcetype=inputsourcetype.stream)
+
+    @staticmethod
+    def _detect_sourcetype(obj):
+        '''
+        Best-effort guess of how to treat a string source, using I/O-layer signals
+        only (existing file path, then URI syntax), falling back to literal content.
+        '''
+        try:
+            if os.path.isfile(obj):
+                return inputsourcetype.filename
+        except (ValueError, OSError):
+            pass  # e.g. embedded NUL or over-long path: not a real filename
+        if iri.matches_uri_syntax(obj):
+            return inputsourcetype.iri
+        return inputsourcetype.string
