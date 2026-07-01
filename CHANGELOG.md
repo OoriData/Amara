@@ -10,6 +10,14 @@ Notable changes to  Format based on [Keep a Changelog](https://keepachangelog.co
 
 - Files: LICENSE & CONTRIBUTING.md
 - `amara.uxml.isxml`: pure-Python XML byte-string detection heuristic (XML 1.0 Appendix F encoding autodetection), reviving the long-dead `cxmlstring` symbol. `from amara.uxml import isxml` now resolves; the compiled C accelerator remains an optional shadow when built
+- `amara.uxml.looks_like_xml(src)`: opt-in content classifier (accepts bytes, str, or an input source; samples and rewinds seekable streams) — the XML-aware layer built on `isxml`, kept separate from input-source acceptability
+- `amara.iri.inputsource` named factories `.data()`, `.filename()`, `.uri()`, `.stream()` (joining the existing `.text()`), so callers declare source kind explicitly instead of relying on heuristic guessing
+
+### Changed
+
+- Separated two conflated concerns: input-source *acceptability* (any string is valid literal content — an I/O question owned by `amara.iri.inputsource`) from *content classification* (does it look like XML — owned by `amara.uxml`). The generic `iri` layer no longer needs the XML-specific `uxml` layer; `looks_like_xml` points the dependency the correct way (`uxml → iri`)
+- Corrected stale `amara.lib.inputsource` references in `uxml` docstrings to `amara.iri.inputsource`
+- Packaging: added `[tool.pytest.ini_options]` (scopes the default run to `test/`, registers the `integration` marker); aligned Python target versions to 3.12; corrected the mypy path
 
 ### Fixed
 
@@ -22,10 +30,6 @@ Notable changes to  Format based on [Keep a Changelog](https://keepachangelog.co
 - `uxml.treeiter`: per-pattern event stacks are now independent lists (was aliasing one shared list)
 - `uxml.xml.ns_expat_callbacks`: fixed `TypeError` from passing an unknown `asyncio_based_handler` kwarg to the parent
 - `uxpath`: fixed `ancestor-or-self` infinite loop, `=` node-comparison operand bug, and `string-length()` (`ctx.node` → `ctx.item`)
-
-### Changed
-
-- Packaging: added `[tool.pytest.ini_options]` (scopes the default run to `test/`, registers the `integration` marker); aligned Python target versions to 3.12; corrected the mypy path
 
 ## [4.0.2] - 20251113
 

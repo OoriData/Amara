@@ -312,7 +312,7 @@ def parse(source, prefixes=None, model=None, encoding=None, use_xhtml_ns=False):
     ...     html5.parse(response)
 
     Warning: if you pass a string, make sure it's a byte string, not a Unicode object.
-    You might also want to wrap it with amara.lib.inputsource.text
+    You might also want to wrap it with amara.iri.inputsource.text
     if it's not obviously XML or HTML (to agvoid e.g. its getting confused
     for a file name)
     '''
@@ -337,7 +337,7 @@ def parse_lax_xml(source, prefixes=None, model=None, encoding=None):
     '<a><b>Spam</b></a>'
 
     Warning: if you pass a string, make sure it's a byte string, not a Unicode object.
-    You might also want to wrap it with amara.lib.inputsource.text
+    You might also want to wrap it with amara.iri.inputsource.text
     if it's not obviously XML or HTML (to agvoid e.g. its getting confused
     for a file name)
     Do not use this method to parse HTML, even tagsoup HTML. Use html5.parse instead
@@ -358,9 +358,9 @@ def markup_fragment(source, encoding=None):
     '''
     Parse a fragment of markup in HTML mode, and return a tree node
 
-    Warning: if you pass a string, you must make sure it's a byte string, not a Unicode object.  You might also want to wrap it with amara.lib.inputsource.text if it's not obviously XML or HTML (for example it could be confused with a file name)
+    Warning: if you pass a string, you must make sure it's a byte string, not a Unicode object.  You might also want to wrap it with amara.iri.inputsource.text if it's not obviously XML or HTML (for example it could be confused with a file name)
 
-    from amara.lib import inputsource
+    from amara.iri import inputsource
     from amara.bindery import html
     doc = html.markup_fragment(inputsource.text('XXX<html><body onload="" color="white"><p>Spam!<p>Eggs!</body></html>YYY'))
 

@@ -10,11 +10,12 @@ Parse an input source with MicroXML (or full XML) into an Amara 3 tree
 
 Warning: if you pass a string, make sure it's a byte string,
 not a Unicode object. You might also want to wrap it with
-amara.lib.inputsource.text if it's not obviously XML
+amara.iri.inputsource.text if it's not obviously XML
 (to avoid e.g. its getting confused for a file name)
 '''
 
 from amara.uxml import tree
+from amara.uxml.xmlstring import looks_like_xml as looks_like_xml
 
 TB = tree.treebuilder()
 parse = TB.parse

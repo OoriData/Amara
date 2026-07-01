@@ -71,3 +71,44 @@ def isxml(data: bytes) -> bool:
 
     first = next((c for c in text if ord(c) not in _XMLSPACE), '')
     return first == '<'
+
+
+# How many leading bytes to sample when sniffing a stream / input source
+_SNIFF_LEN = 512
+
+
+def looks_like_xml(src) -> bool:
+    '''
+    Opt-in convenience: does this input's *content* look like XML?
+
+    Accepts bytes/bytearray, a str, or an input-source-like object (anything with a
+    readable `.stream`, e.g. `amara.iri.inputsource`). Built on `isxml`, this is a
+    content classifier and is deliberately distinct from whether something is an
+    acceptable input source: a plain string like 'abc' is a perfectly valid source
+    but is not XML.
+
+    >>> looks_like_xml(b'<a/>')
+    True
+    >>> looks_like_xml('abc')
+    False
+
+    For a stream / input source the leading bytes are sampled and the stream rewound
+    if seekable; a non-seekable stream raises `ValueError` rather than be silently
+    consumed — sniff its bytes yourself in that case.
+    '''
+    return isxml(_sample_bytes(src))
+
+
+def _sample_bytes(src) -> bytes:
+    if isinstance(src, (bytes, bytearray)):
+        return bytes(src[:_SNIFF_LEN])
+    if isinstance(src, str):
+        return src[:_SNIFF_LEN].encode('utf-8')
+    stream = getattr(src, 'stream', None)
+    if stream is None or not hasattr(stream, 'read'):
+        raise TypeError(f'looks_like_xml expects bytes, str, or an input source; got {type(src).__name__}')
+    if not (hasattr(stream, 'seekable') and stream.seekable()):
+        raise ValueError('Cannot sniff a non-seekable stream without consuming it; pass its bytes instead')
+    sample = stream.read(_SNIFF_LEN)
+    stream.seek(0)
+    return sample.encode('utf-8') if isinstance(sample, str) else bytes(sample)

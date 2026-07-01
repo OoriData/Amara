@@ -130,6 +130,10 @@ class inputsource(object):
             raise ValueError('Unable to recognize as an inputsource')
         return
 
+    # Named factories declare the caller's intent, so the source kind never has to
+    # be guessed. Acceptability as an input source is about I/O shape only — it is
+    # deliberately independent of whether the content looks like XML (see
+    # amara.uxml.looks_like_xml for that separate, opt-in question).
     @staticmethod
     def text(obj, siri=None, encoding=None):
         '''
@@ -140,3 +144,32 @@ class inputsource(object):
         (e.g. could be mistaken for filenames or IRIs)
         '''
         return inputsource(obj, siri, encoding, sourcetype=inputsourcetype.string)
+
+    @staticmethod
+    def data(obj, siri=None, encoding=None):
+        '''
+        Set up an input source from raw bytes treated as literal content,
+        never interpreted as a filename or IRI.
+        '''
+        return inputsource(obj, siri, encoding, sourcetype=inputsourcetype.string)
+
+    @staticmethod
+    def filename(path, siri=None, encoding=None, streamopenmode='rb'):
+        '''
+        Set up an input source from a filesystem path, opened for reading.
+        '''
+        return inputsource(path, siri, encoding, streamopenmode, sourcetype=inputsourcetype.filename)
+
+    @staticmethod
+    def uri(uri, siri=None, encoding=None):
+        '''
+        Set up an input source from a URI/IRI to be fetched.
+        '''
+        return inputsource(uri, siri, encoding, sourcetype=inputsourcetype.iri)
+
+    @staticmethod
+    def stream(obj, siri=None, encoding=None):
+        '''
+        Set up an input source from an already-open file-like object (stream).
+        '''
+        return inputsource(obj, siri, encoding, sourcetype=inputsourcetype.stream)
