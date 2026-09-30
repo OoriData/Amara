@@ -1,0 +1,33 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://example.com/sample
+Subject: Sample messy page
+Date: Fri, 07 Aug 2026 00:00:00 -0000
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--cleanhtmlDemo0123456789----"
+
+------MultipartBoundary--cleanhtmlDemo0123456789----
+Content-Type: text/html
+Content-ID: <frame-0@mhtml.blink>
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://example.com/sample
+
+<html><head><title>Sample</title></head><body>
+<div class=3D"wrapper"><div class=3D"inner">
+<h1>Hello, World</h1>
+<p>This is <strong>bold</strong> &amp; a <a href=3D"https://example.com/mor=
+e">link</a>.</p>
+<ul><li><div>One</div></li><li>Two</li></ul>
+<img src=3D"cid:image1@mhtml.blink" alt=3D"A photo">
+</div></div>
+</body></html>
+------MultipartBoundary--cleanhtmlDemo0123456789----
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-ID: <image1@mhtml.blink>
+Content-Location: https://example.com/photo.png
+
+aGVsbG8gd29ybGQ=
+
+------MultipartBoundary--cleanhtmlDemo0123456789------

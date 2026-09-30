@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Sample messy page</title>
+  <style>body { font-family: sans-serif; }</style>
+  <script>console.log('tracking pixel nonsense');</script>
+</head>
+<body>
+  <div class="wrapper outer">
+    <div class="wrapper inner">
+      <div id="content-region" data-module="article" style="padding: 0">
+        <!-- Begin article -->
+        <div class="row">
+          <div class="col-12">
+            <h1 class="headline"><span class="text-wrap">Hello, <span>World</span></span></h1>
+            <div class="byline"><span>By </span><span class="author">A. Writer</span></div>
+            <div class="body-copy">
+              <p class="lead">This is the <strong>lead</strong> paragraph of the article, with a
+                <a href="https://example.com/more" class="link link--inline" data-tracking="1">link to more</a>.</p>
+              <div class="wrapper">
+                <div>
+                  <p>Here is a second paragraph, just for <em>emphasis</em>.</p>
+                </div>
+              </div>
+              <div class="list-wrapper">
+                <ul class="fancy-list no-bullets">
+                  <li><div><span>First item</span></div></li>
+                  <li><div><span>Second item</span></div></li>
+                  <li><div><span>Third item</span></div></li>
+                </ul>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table striped">
+                  <thead>
+                    <tr><th>Name</th><th>Role</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Alex</td><td>Engineer</td></tr>
+                    <tr><td>Bob</td><td>Designer</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="figure-wrapper">
+                <img src="https://example.com/photo.jpg" alt="A photo" class="responsive" data-lazy="true">
+              </div>
+              <div class="code-wrapper">
+                <pre><code class="language-python">def greet(name):
+    print(f"Hello, {name}!")
+
+greet("World")</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End article -->
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="wrapper"><span>&copy; Example Co.</span></div></footer>
+</body>
+</html>

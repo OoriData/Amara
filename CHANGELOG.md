@@ -6,6 +6,13 @@ Notable changes to  Format based on [Keep a Changelog](https://keepachangelog.co
 ## [Unreleased]
 -->
 
+## [4.1.1] - 20260930
+
+### Added
+
+- `demo/cleanhtml/`: standalone CLI demo built on `amara.uxml`'s HTML5 parser and MicroXML tree, stripping excessive div/span wrapper nesting from "view source" HTML, with an optional Markdown output mode (via `html2text`) and MHTML ("Webpage, Single File") input support. Not part of the installed package; not covered by the main test suite
+- `project.urls.Changelog` pointing to this file, and an `Operating System :: OS Independent` classifier
+
 ## [4.1.0] - 20260701
 
 ### Added
